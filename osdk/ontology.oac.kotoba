@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6222
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco6222fisheryoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6222")
+  (:iri-base "https://itonami.cloud/ns/isco-6222-fishery-operations#")
+
+  (class :isco-6222-fishery-operations/FishingVessel
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/vesselName :isco-6222-fishery-operations/registrationNumber :isco-6222-fishery-operations/homePort :isco-6222-fishery-operations/maxCatchCapacityKg :isco-6222-fishery-operations/isActive :isco-6222-fishery-operations/lastInspectionDate])
+    (:invariant "A proposed catch must not exceed the registered remaining quota (quota is a legal allocation, not a target to approach).")
+    (:meaning "Hard arithmetic invariant"))
+
+  (class :isco-6222-fishery-operations/QuotaAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/quotaCode :isco-6222-fishery-operations/speciesCode :isco-6222-fishery-operations/allocatedKg :isco-6222-fishery-operations/remainingKg :isco-6222-fishery-operations/validFrom :isco-6222-fishery-operations/validTo])
+    (:invariant "A proposed catch's zone must NOT be a member of the registered protected-species-zones set.")
+    (:meaning "Hard set-exclusion invariant"))
+
+  (class :isco-6222-fishery-operations/CatchRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/catchWeightKg :isco-6222-fishery-operations/speciesCode :isco-6222-fishery-operations/zoneCode :isco-6222-fishery-operations/catchTimestamp :isco-6222-fishery-operations/isBycatch])
+    (:invariant "approve-vessel-operation and report-bycatch-incident always escalate to human sign-off regardless of confidence.")
+    (:meaning "Governance interrupt"))
+
+  (class :isco-6222-fishery-operations/ProtectedZone
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/zoneCode :isco-6222-fishery-operations/zoneName :isco-6222-fishery-operations/designatedDate :isco-6222-fishery-operations/protectedSpeciesCodes])
+    (:invariant "The governor never dispatches hardware — it only gates what the net-monitoring/catch-sorting robot may execute.")
+    (:meaning "Orchestration coordinator"))
+
+  (class :isco-6222-fishery-operations/BycatchIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/incidentDescription :isco-6222-fishery-operations/reportedBy :isco-6222-fishery-operations/incidentTimestamp :isco-6222-fishery-operations/requiresHumanApproval :isco-6222-fishery-operations/resolutionStatus])
+    (:invariant "All operations are scoped to ISCO-08 code 6222 (Inland and Coastal Waters Fishery Workers); this app is not produced, reviewed or endorsed b")
+    (:meaning "Domain taxonomy anchor"))
+
+  (class :isco-6222-fishery-operations/VesselOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-6222-fishery-operations/DomainGovernedArtifact])
+    (:primary-key :isco-6222-fishery-operations/entityId)
+    (:required [:isco-6222-fishery-operations/entityId :isco-6222-fishery-operations/operationPlan :isco-6222-fishery-operations/proposedCatchKg :isco-6222-fishery-operations/status :isco-6222-fishery-operations/approvalTimestamp :isco-6222-fishery-operations/requiresHumanApproval])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposed or approved fishing operation for a vessel, gated by the FisheryGovernor."))
+
+  (relation :isco-6222-fishery-operations/vesselHasQuotaAllocation
+    (:from :isco-6222-fishery-operations/FishingVessel)
+    (:to :isco-6222-fishery-operations/QuotaAllocation)
+    (:foreign-key :isco-6222-fishery-operations/entityId))
+
+  (relation :isco-6222-fishery-operations/vesselProducedCatchRecord
+    (:from :isco-6222-fishery-operations/FishingVessel)
+    (:to :isco-6222-fishery-operations/CatchRecord)
+    (:foreign-key :isco-6222-fishery-operations/entityId))
+
+  (relation :isco-6222-fishery-operations/catchRecordOccurredInZone
+    (:from :isco-6222-fishery-operations/CatchRecord)
+    (:to :isco-6222-fishery-operations/ProtectedZone)
+    (:foreign-key :isco-6222-fishery-operations/entityId))
+
+  (relation :isco-6222-fishery-operations/vesselConductsOperation
+    (:from :isco-6222-fishery-operations/FishingVessel)
+    (:to :isco-6222-fishery-operations/VesselOperation)
+    (:foreign-key :isco-6222-fishery-operations/entityId))
+
+  (relation :isco-6222-fishery-operations/operationGeneratedBycatchIncident
+    (:from :isco-6222-fishery-operations/VesselOperation)
+    (:to :isco-6222-fishery-operations/BycatchIncident)
+    (:foreign-key :isco-6222-fishery-operations/entityId))
+
+  (action :isco-6222-fishery-operations/approve-vessel-operation
+    (:target :isco-6222-fishery-operations/VesselOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a proposed vessel operation after quota ceiling and protected-zone exclusion checks pass. Always escalates to human sign-off."))
+
+  (action :isco-6222-fishery-operations/report-bycatch-incident
+    (:target :isco-6222-fishery-operations/BycatchIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File a new bycatch incident report. Always escalates to human sign-off regardless of confidence."))
+
+  (action :isco-6222-fishery-operations/log-catch-record
+    (:target :isco-6222-fishery-operations/CatchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a catch event against a vessel, enforcing quota ceiling and protected-zone exclusion invariants."))
+
+  (action :isco-6222-fishery-operations/update-quota-remaining
+    (:target :isco-6222-fishery-operations/QuotaAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deduct logged catch weight from the remaining quota allocation for the specified species."))
+
+  (action :isco-6222-fishery-operations/resolve-bycatch-incident
+    (:target :isco-6222-fishery-operations/BycatchIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a bycatch incident as resolved after human review and corrective action."))
+
+)
