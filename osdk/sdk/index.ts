@@ -1,22 +1,16 @@
-export {
-  approveVesselOperation,
-  logCatchRecord,
-  reportBycatchIncident,
-  resolveBycatchIncident,
-  updateQuotaRemaining,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BycatchIncident,
-  CatchRecord,
-  FishingVessel,
-  ProtectedZone,
-  QuotaAllocation,
-  VesselOperation,
+  RepositoryAnchor,
+  Isco6222ConceptNode,
+  Isco6222CrosswalkEdge,
+  Isco6222Receipt,
+  Isco6222SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
