@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VesselOperation } from './VesselOperation.js';
+import type { Isco6222ConceptNode } from './Isco6222ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BycatchIncident {
+export namespace Isco6222CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incidentDescription'
-    | 'incidentTimestamp'
-    | 'reportedBy'
-    | 'requiresHumanApproval'
-    | 'resolutionStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operation: $SingleLinkAccessor<VesselOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6222ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace BycatchIncident {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace BycatchIncident {
     /**
      *   property status: active
      *
-     *   display name: 'IncidentDescription'
+     *   display name: 'MappingRelation'
      */
-    readonly incidentDescription: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IncidentTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly incidentTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanApproval'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requiresHumanApproval: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly resolutionStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace BycatchIncident {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BycatchIncident, BycatchIncident.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6222CrosswalkEdge, Isco6222CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BycatchIncident.Props = keyof BycatchIncident.Props,
-  > = $Osdk.Instance<BycatchIncident, OPTIONS, K>;
+    K extends keyof Isco6222CrosswalkEdge.Props = keyof Isco6222CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6222CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BycatchIncident.Props = keyof BycatchIncident.Props,
+    K extends keyof Isco6222CrosswalkEdge.Props = keyof Isco6222CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BycatchIncident extends $ObjectTypeDefinition {
+export interface Isco6222CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BycatchIncident';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6222CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BycatchIncident.ObjectSet;
-    props: BycatchIncident.Props;
-    linksType: BycatchIncident.Links;
-    strictProps: BycatchIncident.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BycatchIncident';
-    description: 'A reported bycatch event requiring human sign-off and escalation.';
-    displayName: 'Bycatch Incident';
+    objectSet: Isco6222CrosswalkEdge.ObjectSet;
+    props: Isco6222CrosswalkEdge.Props;
+    linksType: Isco6222CrosswalkEdge.Links;
+    strictProps: Isco6222CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6222CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6222 concepts to external registries.';
+    displayName: 'ISCO-6222 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface BycatchIncident extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operation: $ObjectMetadata.Link<VesselOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6222ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface BycatchIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface BycatchIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncidentDescription'
+       *   display name: 'MappingRelation'
        */
-      incidentDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncidentTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      incidentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanApproval'
+       *   display name: 'TargetConceptCode'
        */
-      requiresHumanApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      resolutionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface BycatchIncident extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BycatchIncident';
+    rid: 'ri.Isco6222CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BycatchIncident = {
+export const Isco6222CrosswalkEdge = {
   type: 'object',
-  apiName: 'BycatchIncident',
+  apiName: 'Isco6222CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BycatchIncident',
+    rid: 'ri.Isco6222CrosswalkEdge',
   },
-} satisfies BycatchIncident & { internalDoNotUseMetadata: { rid: string } } as BycatchIncident;
+} satisfies Isco6222CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6222CrosswalkEdge;

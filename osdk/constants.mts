@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6222" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-622-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6222fisheryoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6222" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6222" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Inland and Coastal Waters Fishery Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 6222 (Inland and Coastal Waters Fishery Workers) covering vessel operations, quota governance, protected-zone enforcement, and bycatch reporting." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/isco-6222-fishery-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6222 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6222: cloud-itonami-isco-6222" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6222ToRepositoryAnchor",
+    "fromObject": "Isco6222SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6222ToCanonicalParent",
+    "fromObject": "Isco6222SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6222-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FishingVessel": "entityId",
-  "QuotaAllocation": "entityId",
-  "CatchRecord": "entityId",
-  "ProtectedZone": "entityId",
-  "BycatchIncident": "entityId",
-  "VesselOperation": "entityId"
+  "Isco6222SchemeEntry": "schemeEntryId",
+  "Isco6222ConceptNode": "conceptNodeId",
+  "Isco6222CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6222Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-vessel-operation": {
-    "objectType": "VesselOperation",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6222SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "report-bycatch-incident": {
-    "objectType": "BycatchIncident",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco6222ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-catch-record": {
-    "objectType": "CatchRecord",
-    "primaryKey": "entityId"
-  },
-  "update-quota-remaining": {
-    "objectType": "QuotaAllocation",
-    "primaryKey": "entityId"
-  },
-  "resolve-bycatch-incident": {
-    "objectType": "BycatchIncident",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6222CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
